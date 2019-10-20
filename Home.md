@@ -88,3 +88,10 @@ option forward REJECT
 option masq 1
 option mtu_fix 1
 ```
+
+
+
+Install web luci
+```
+ opkg install luci-app-openvpn
+```
