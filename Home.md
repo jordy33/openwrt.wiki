@@ -73,6 +73,9 @@ opkg install openssh-sftp-server
 
 sftp client1.ovpn to the openwrt 
 
+```
+cp client1.ovpn /etc/openvpn/vpn_config_file.ovpn
+```
 
 Modify firewall
 ```
