@@ -71,6 +71,9 @@ opkg update
 opkg install openssh-sftp-server
 ```
 
+sftp client1.ovpn to the openwrt 
+
+
 Modify firewall
 ```
 # Configure firewall
@@ -81,6 +84,27 @@ uci del_list firewall.wan.device="tun0"
 uci add_list firewall.wan.device="tun0"
 uci commit firewall
 /etc/init.d/firewall restart
+```
+
+Install open vpn
+```
+opkg install openvpn-openssl
+```
+
+Open Configuration
+```
+vim /etc/config/openvpn
+```
+
+Look for this line
+```
+# Include OpenVPN configuration
+        option config /etc/openvpn/my-vpn.conf
+```
+
+and change with:
+```
+option config vpn_config_file.ovpn
 ```
 Once you’re done, hit the Esc key and type:wq to save and quit. Then switch attention to the firewall config file:
 ```
