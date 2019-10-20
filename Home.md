@@ -65,7 +65,11 @@ option ip6assign '60'
 ```
 The wireless configuration file is located in the /etc/config/wireless. The wireless adapter is disabled by default. Remove the line option disabled 1 or change 1 to 0 to enable the wireless adapter
 ```
-
+Install sftp
+```
+opkg update
+opkg install openssh-sftp-server
+```
 Once you’re done, hit the Esc key and type:wq to save and quit. Then switch attention to the firewall config file:
 ```
 vim /etc/config/firewall
