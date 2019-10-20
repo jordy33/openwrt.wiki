@@ -109,6 +109,19 @@ and change with:
 ```
 option config vpn_config_file.ovpn
 ```
+
+Restart open vpn
+```
+/etc/init.d/openvpn enable
+/etc/init.d/openvpn restart
+```
+
+Install web luci
+```
+ opkg install luci-app-openvpn
+```
+
+
 Once you’re done, hit the Esc key and type:wq to save and quit. Then switch attention to the firewall config file:
 ```
 vim /etc/config/firewall
@@ -127,7 +140,3 @@ option mtu_fix 1
 
 
 
-Install web luci
-```
- opkg install luci-app-openvpn
-```
