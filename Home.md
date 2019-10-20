@@ -4,6 +4,11 @@ Welcome to the openwrt wiki!
 
 Download image from ([here](https://openwrt.org/toh/raspberry_pi_foundation/raspberry_pi))
 
+Burn image
+```
+sudo dd if=/Users/jorgemacias/Downloads/openwrt-18.06.4-brcm2708-bcm2710-rpi-3-ext4-factory.img  of=/dev/rdisk2
+```
+
 Connect via serial
 Diagram:
 
