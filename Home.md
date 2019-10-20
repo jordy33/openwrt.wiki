@@ -72,3 +72,19 @@ config interface 'vpnclient'
 option ifname 'tun0'
 option proto 'none'
 ```
+
+Once you’re done, hit the Esc key and type:wq to save and quit. Then switch attention to the firewall config file:
+```
+vim /etc/config/firewall
+```
+Tap I to edit, then find (or add) a zone for the WAN section, which should look like this:
+```
+config zone
+option name wan
+option network 'wan wan6 wwan'
+option input ACCEPT
+option output ACCEPT
+option forward REJECT
+option masq 1
+option mtu_fix 1
+```
