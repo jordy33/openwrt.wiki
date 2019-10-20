@@ -70,6 +70,18 @@ Install sftp
 opkg update
 opkg install openssh-sftp-server
 ```
+
+Modify firewall
+```
+# Configure firewall
+uci rename firewall.@zone[0]="lan"
+uci rename firewall.@zone[1]="wan"
+uci rename firewall.@forwarding[0]="lan_wan"
+uci del_list firewall.wan.device="tun0"
+uci add_list firewall.wan.device="tun0"
+uci commit firewall
+/etc/init.d/firewall restart
+```
 Once you’re done, hit the Esc key and type:wq to save and quit. Then switch attention to the firewall config file:
 ```
 vim /etc/config/firewall
