@@ -38,3 +38,37 @@ Change password:
 passwd
 ```
 
+### Configure the Network and Firewall Settings
+
+You need to edit two files—/etc/config/network and /etc/config/firewall—before you can proceed any further. Start by typing the following to edit the file:
+
+```
+vim /etc/config/network
+```
+
+Next, tap I to edit the text and include the following:
+```
+config interface 'loopback'
+option ifname 'lo'
+option proto 'static'
+option ipaddr '127.0.0.1'
+option netmask '255.0.0.0'
+
+config interface 'lan'
+option type 'bridge'
+option ifname 'eth0'
+option force_link '1'
+option proto 'static'
+option ipaddr '192.168.38.1'
+option netmask '255.255.255.0'
+option ip6assign '60'
+
+config interface 'wwan'
+option proto 'dhcp'
+option peerdns '0'
+option dns '8.8.8.8 8.8.4.4' ## Google DNS servers
+
+config interface 'vpnclient'
+option ifname 'tun0'
+option proto 'none'
+```
