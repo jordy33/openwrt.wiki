@@ -59,7 +59,7 @@ option type 'bridge'
 option ifname 'eth0'
 option force_link '1'
 option proto 'static'
-option ipaddr '192.168.38.1'
+option ipaddr '192.168.100.19'
 option netmask '255.255.255.0'
 option ip6assign '60'
 
@@ -71,6 +71,10 @@ option dns '8.8.8.8 8.8.4.4' ## Google DNS servers
 config interface 'vpnclient'
 option ifname 'tun0'
 option proto 'none'
+```
+### Enable WIFI
+```
+The wireless configuration file is located in the /etc/config/wireless. The wireless adapter is disabled by default. Remove the line option disabled 1 or change 1 to 0 to enable the wireless adapter
 ```
 
 Once you’re done, hit the Esc key and type:wq to save and quit. Then switch attention to the firewall config file:
