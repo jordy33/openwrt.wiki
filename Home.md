@@ -60,15 +60,6 @@ option ifname 'eth0'
 option force_link '1'
 option proto 'dhcp'
 option ip6assign '60'
-
-config interface 'wwan'
-option proto 'dhcp'
-option peerdns '0'
-option dns '8.8.8.8 8.8.4.4' ## Google DNS servers
-
-config interface 'vpnclient'
-option ifname 'tun0'
-option proto 'none'
 ```
 ### Enable WIFI
 ```
